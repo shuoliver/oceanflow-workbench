@@ -1,0 +1,48 @@
+{
+  "dataType": "全合成教学数据。站位、观测时间、数据和异常点均为模拟，不可作为实测成果。",
+  "station": "ST-01",
+  "location": {
+    "longitude": 120,
+    "latitude": 30
+  },
+  "clock": "模拟仪器本地时间，无时区换算",
+  "startTime": "2024-01-01 07:00:00",
+  "sampleIntervalSeconds": 5,
+  "profileCount": 27,
+  "recordsPerFile": 5643,
+  "files": {
+    "demo_ctd_station01.csv": "RBR 表头格式。导入工作台的水文剖面模块。",
+    "demo_alec3_current.csv": "AEM-USB 导出格式。导入 ALEC3 海流模块。记录仅覆盖各次剖面采样窗口，与 CTD 时刻一一对应。",
+    "demo_alec3_current.txt": "与同名 CSV 逐字节一致，供数据格式说明引用。工作台文件选择器使用 CSV 版本。"
+  },
+  "injectedQualityControlPoints": [
+    {
+      "cast": 5,
+      "layer": 2,
+      "sample": 6,
+      "temperatureDelta": 2.1,
+      "salinityDelta": 0,
+      "time": "2024-01-01 11:13:55",
+      "csvRow": 1005
+    },
+    {
+      "cast": 12,
+      "layer": 3,
+      "sample": 8,
+      "temperatureDelta": 0,
+      "salinityDelta": -2.65,
+      "time": "2024-01-01 18:12:20",
+      "csvRow": 2449
+    },
+    {
+      "cast": 20,
+      "layer": 4,
+      "sample": 9,
+      "temperatureDelta": -1.8,
+      "salinityDelta": 1.9,
+      "time": "2024-01-02 02:10:40",
+      "csvRow": 4101
+    }
+  ],
+  "channelNotes": "附带的电导率、压力、浊度、声速等为合成辅助字段。海流分量单位为 cm/s，方向从北顺时针。"
+}
