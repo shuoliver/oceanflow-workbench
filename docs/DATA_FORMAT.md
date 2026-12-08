@@ -22,6 +22,12 @@ ALEC3 可使用水文剖面模块导出的 CTD 标记工作簿配对。Demo 含�
 
 ## 演示数据与模板
 
-样本路径、虚拟站位、人工异常点所在时刻与行号见 `demo_metadata.json`。数据全部合成，仅用于教学演示。
+CTD 和 ALEC3 样本的虚拟站位、采样间隔及人工异常点见 `demo_metadata.json`。以下样本也全部合成。
+
+- `ST-01-demo-rbr.xlsx`、`ST-02-demo-rbr.xlsx` 各含 27 个整点，分别提供温度、盐度和浊度工作表。
+- `demo_大潮温度报表.xlsx`、`demo_中潮温度报表.xlsx`、`demo_小潮温度报表.xlsx` 使用 `fortu` 底表，供单潮次编辑和三潮次统计。
+- `demo_curve_temperature.tsv` 含六层温度，16:00 表层额外加了 1.6 ℃，可在曲线页练习拖拽修正。
+- 文件名包含「曲线」的两个工作簿以「报表」工作表提供分层流向、流速，平均结果写入「1」工作表。
+- `demo_infinity_aem_usb.raw` 含 48 条六通道观测。参考 CSV 由同一组合成记录预先换算生成，用于试用逐行对照功能。
 
 `template_standard.xlsx` 是温盐报表通用模板，`template_feature_statistics.xlsx` 用于潮次特征值统计。两份模板保有表头、单元格坐标、公式和图表结构。
