@@ -5,7 +5,7 @@
 OceanFlow 将温盐剖面、流速观测、人工质控和 Excel 成果导出放在同一个离线工作台里，适合海上和现场网络不稳定时使用。
 
 - [在线体验](https://shuoliver.github.io/oceanflow-workbench/)
-- 操作演示视频（B站）：待补充
+- 操作演示视频（B站）： https://www.bilibili.com/video/BV1TKCvzMEW5/?share_source=copy_web&vd_source=13c45e154ce210f106d7710fe13f6669
 - 技术博文：待补充
 
 <!-- 截图预留：./assets/cover-workbench.png -->
