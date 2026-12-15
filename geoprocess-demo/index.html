@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>GeoProcess · 影像融合对照</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/scene.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" data-icon="brand"></span>
+        <div><strong>GeoProcess</strong><span>遥感工作台</span></div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewer panel" id="viewer" aria-label="融合影像卷帘查看器">
+        <header class="viewer-header">
+          <h1><span data-icon="layers"></span>影像融合对照</h1>
+          <div class="viewer-controls" aria-label="预览控制">
+            <button class="tool-button full-button" id="fullscreen" type="button" title="全屏查看"><span data-icon="expand"></span><span class="button-label" id="fullscreen-label">全屏</span></button>
+          </div>
+        </header>
+        <div id="viewport" class="viewport" aria-label="影像画布" aria-describedby="viewer-status">
+          <div id="raster" class="raster" hidden>
+            <img id="fused-image" class="raster-image" alt="彩色融合影像" draggable="false">
+            <img id="pan-image" class="raster-image pan-image" alt="原始 PAN 正射对齐影像" draggable="false">
+            <div id="swipe" class="swipe" role="slider" tabindex="0" aria-label="原始 PAN 显示比例" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <span class="swipe-grip" data-icon="swipe"></span>
+            </div>
+          </div>
+          <div id="label-bar" class="label-bar" hidden>
+            <span id="pan-label" class="raster-label label-pan">原始 PAN · 正射对齐</span>
+            <span id="fused-label" class="raster-label label-fused">彩色融合 RGB</span>
+          </div>
+          <div id="viewer-status" class="viewer-status" role="status">正在读取影像</div>
+          <div id="scale" class="scale" hidden aria-label="画面比例尺"><span id="scale-value"></span><span class="scale-rule" id="scale-rule"></span></div>
+          <div id="map-tools" class="map-tools" hidden aria-label="缩放与复位">
+            <output id="zoom-value" aria-label="相对缩放比例">100%</output>
+            <div class="map-buttons">
+              <button id="zoom-out" type="button" class="map-button" title="缩小" aria-label="缩小"><span data-icon="minus"></span></button>
+              <button id="zoom-in" type="button" class="map-button" title="放大" aria-label="放大"><span data-icon="plus"></span></button>
+              <button id="reset" type="button" class="map-button" title="复位视图" aria-label="复位视图"><span data-icon="reset"></span></button>
+            </div>
+          </div>
+        </div>
+        <footer class="viewer-footer">
+          <span><span data-icon="swipe"></span><span id="viewer-tip">拖动分界线查看两种影像</span></span>
+          <span id="keyboard-tip" hidden>选中分界线后可用方向键微调</span>
+        </footer>
+      </section>
+
+      <aside class="sidebar panel" aria-label="场景与图层">
+        <section class="scene" aria-labelledby="scene-heading">
+          <h2 id="scene-heading">场景信息</h2>
+          <div class="scene-size" id="scene-size" hidden>
+            <span data-icon="extent"></span>
+            <div><span>对照范围</span><strong id="scene-extent"></strong></div>
+          </div>
+          <h3 id="scene-title" hidden></h3>
+          <p class="scene-description" id="scene-subtitle" hidden></p>
+          <dl class="scene-details" id="scene-details"></dl>
+        </section>
+        <section class="layer-section" aria-labelledby="layer-heading">
+          <h2 id="layer-heading">图层</h2>
+          <ul class="layer-list">
+            <li><span class="layer-swatch swatch-pan"></span><span id="pan-layer">原始 PAN · 正射对齐</span></li>
+            <li><span class="layer-swatch swatch-fused"></span><span id="fused-layer">彩色融合 RGB</span></li>
+          </ul>
+        </section>
+        <fieldset class="display-mode">
+          <legend>显示方式</legend>
+          <div class="mode-controls">
+            <button type="button" data-mode="compare" aria-pressed="true">对照</button>
+            <button type="button" data-mode="pan" aria-pressed="false">PAN</button>
+            <button type="button" data-mode="fused" aria-pressed="false">RGB</button>
+          </div>
+        </fieldset>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>
